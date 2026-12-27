@@ -2,383 +2,817 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Happy Birthday Ayang! | 8-Slide Romantic & Playful Story</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy Birthday Ndolll 🌸💙</title>
 
-    <!-- Meta Tags for Social Sharing -->
-    <meta property="og:title" content="Happy Birthday Ayang! Ada Kejutan Khusus Buat Kamu 🎂💖">
-    <meta property="og:description" content="Website cerita interaktif 8 halaman khusus pasangan: ukur kadar bucin, tiup lilin 3D, kuis kejujuran, klaim kupon cinta, dan buka kado spesial!">
+    <!-- Meta Tags -->
+    <meta property="og:title" content="Happy Birthday Ndoll! Ada Kejutan Kecil Buatmu 🌸💙">
+    <meta property="og:description" content="Cerita interaktif ulang tahun sahabat wanita dengan nuansa biru pastel & misty rose, penuh bunga, kado gemes, tiup lilin bento cake, jemuran polaroid, dan kapsul harapan!">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#f0f7ff">
+    <meta name="theme-color" content="#FFE4E1">
 
     <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/floral-bg.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/cake-illus.css?v=1">
+    <link rel="stylesheet" href="css/gacha-machine.css?v=1">
 
-    <!-- Three.js (3D WebGL Engine) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- GSAP Animation Engine -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <!-- Canvas Confetti -->
+    <!-- Force animasi kapsul & polaroid override cache -->
+    <style>
+        /* ── KAPSUL DOA: animasi idle bounce ── */
+        @keyframes capsuleIdle {
+            0%   { transform: translateY(0)    rotate(0deg)  scale(1); }
+            15%  { transform: translateY(-8px) rotate(-7deg) scale(1.08); }
+            30%  { transform: translateY(-11px) rotate(6deg) scale(1.12); }
+            50%  { transform: translateY(-5px) rotate(-3deg) scale(1.06); }
+            70%  { transform: translateY(-9px) rotate(5deg)  scale(1.09); }
+            85%  { transform: translateY(-4px) rotate(-2deg) scale(1.05); }
+            100% { transform: translateY(0)    rotate(0deg)  scale(1); }
+        }
+        @keyframes capsuleSpin {
+            0%   { transform: rotate(0deg)   scale(1); }
+            30%  { transform: rotate(-25deg) scale(1.3); }
+            60%  { transform: rotate(380deg) scale(0.9); }
+            80%  { transform: rotate(355deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        @keyframes glowPulse {
+            0%   { transform: translateX(-50%) scale(0.85); opacity: 0.5; }
+            100% { transform: translateX(-50%) scale(1.25); opacity: 1; }
+        }
+        @keyframes btnCapsulePulse {
+            0%, 100% { box-shadow: 0 8px 20px rgba(229,141,158,0.38); }
+            50%       { box-shadow: 0 10px 28px rgba(229,141,158,0.65), 0 0 0 6px rgba(229,141,158,0.14); }
+        }
+        @keyframes wishCardPop {
+            0%   { opacity: 0; transform: scale(0.65) translateY(12px); }
+            65%  { transform: scale(1.06) translateY(-4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes sparkleBurst {
+            0%   { opacity: 0; transform: translateX(-50%) scale(0.2); }
+            35%  { opacity: 1; transform: translateX(-50%) scale(1.5); }
+            100% { opacity: 0; transform: translateX(-50%) scale(2.2) translateY(-24px); }
+        }
+
+        .capsule-dispenser-icon {
+            animation: capsuleIdle 1.8s ease-in-out infinite !important;
+            display: inline-block !important;
+            filter: drop-shadow(0 6px 16px rgba(229,141,158,0.45)) !important;
+            transform-origin: center bottom !important;
+            font-size: 3.6rem !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        .capsule-dispenser-icon.spinning {
+            animation: capsuleSpin 0.65s cubic-bezier(0.25,0.46,0.45,0.94) forwards !important;
+        }
+        .wish-machine-container {
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        .wish-machine-container::before {
+            content: '' !important;
+            position: absolute !important;
+            top: 10px !important;
+            left: 50% !important;
+            width: 120px !important;
+            height: 120px !important;
+            border-radius: 50% !important;
+            background: radial-gradient(circle, rgba(255,228,225,0.65) 0%, rgba(158,197,222,0.3) 60%, transparent 80%) !important;
+            animation: glowPulse 2s ease-in-out infinite alternate !important;
+            pointer-events: none !important;
+        }
+        .btn-pull-capsule {
+            animation: btnCapsulePulse 2.4s ease-in-out infinite !important;
+        }
+        .btn-pull-capsule:hover,
+        .btn-pull-capsule:active {
+            animation: none !important;
+        }
+        .popped-wish-card.active {
+            display: block !important;
+            animation: wishCardPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards !important;
+        }
+        .capsule-sparkle.burst {
+            animation: sparkleBurst 0.9s ease forwards !important;
+        }
+
+        /* ── POLAROID: grid 2 kolom, gambar square ── */
+        #slide-5 .cute-card {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+        .polaroid-cards-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 22px 12px !important;
+        }
+        .polaroid-tile {
+            padding: 6px 6px 32px !important;
+            position: relative !important;
+            min-width: 0 !important;
+        }
+        .polaroid-tile:nth-child(1) { transform: rotate(-2deg) !important; }
+        .polaroid-tile:nth-child(2) { transform: rotate(1.5deg) !important; }
+        .polaroid-tile:nth-child(3) { transform: rotate(2deg) !important; }
+        .polaroid-tile:nth-child(4) { transform: rotate(-1.5deg) !important; }
+        .polaroid-tile:nth-child(5) { transform: rotate(-2.5deg) !important; }
+        .polaroid-tile:nth-child(6) { transform: rotate(1deg) !important; }
+        .polaroid-tile:hover {
+            transform: scale(1.07) rotate(0deg) translateY(-6px) !important;
+        }
+        .polaroid-image-frame {
+            width: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            overflow: hidden !important;
+            display: block !important;
+        }
+        .polaroid-image-frame img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+            display: block !important;
+        }
+        .polaroid-tile-caption {
+            position: absolute !important;
+            bottom: 4px !important;
+            left: 4px !important;
+            right: 4px !important;
+            font-family: 'Caveat', cursive !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            margin-top: 0 !important;
+        }
+    </style>
+
+    <!-- Canvas Confetti CDN -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <!-- Floating Romantic Hearts & Petals Layer -->
-    <div id="couple-petals-layer"></div>
+    <!-- ========================================================
+         LAYER LATAR BELAKANG BUNGA (BANYAK BUNGA, BUKAN POLOS!)
+         ======================================================== -->
+    <div class="botanical-bg-container">
+        <!-- Pola Wallpaper Bunga Watercolor Pastel Halus Bergerak -->
+        <div class="botanical-pattern-overlay"></div>
+
+        <!-- Rangkaian Bunga Estetik di Sudut Layar -->
+        <div class="floating-flower-decor pos-1">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <circle cx="50" cy="50" r="22" fill="#F4CAD3" opacity="0.8"/>
+                <circle cx="50" cy="50" r="14" fill="#FFE4E1"/>
+                <ellipse cx="25" cy="50" rx="14" ry="12" fill="#A7D0EA" opacity="0.85"/>
+                <ellipse cx="75" cy="50" rx="14" ry="12" fill="#A7D0EA" opacity="0.85"/>
+                <ellipse cx="50" cy="25" rx="12" ry="14" fill="#F4CAD3" opacity="0.85"/>
+                <ellipse cx="50" cy="75" rx="12" ry="14" fill="#F4CAD3" opacity="0.85"/>
+            </svg>
+        </div>
+        <div class="floating-flower-decor pos-2">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <circle cx="50" cy="50" r="24" fill="#A7D0EA" opacity="0.75"/>
+                <ellipse cx="50" cy="20" rx="14" ry="16" fill="#F4CAD3" opacity="0.85"/>
+                <ellipse cx="50" cy="80" rx="14" ry="16" fill="#F4CAD3" opacity="0.85"/>
+                <ellipse cx="20" cy="50" rx="16" ry="14" fill="#FFE4E1" opacity="0.9"/>
+                <ellipse cx="80" cy="50" rx="16" ry="14" fill="#FFE4E1" opacity="0.9"/>
+                <circle cx="50" cy="50" r="8" fill="#FFF8E7"/>
+            </svg>
+        </div>
+        <div class="floating-flower-decor pos-3">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <circle cx="50" cy="50" r="22" fill="#F4CAD3" opacity="0.8"/>
+                <circle cx="50" cy="50" r="12" fill="#FFFDF9"/>
+                <ellipse cx="25" cy="50" rx="14" ry="12" fill="#A7D0EA" opacity="0.85"/>
+                <ellipse cx="75" cy="50" rx="14" ry="12" fill="#A7D0EA" opacity="0.85"/>
+            </svg>
+        </div>
+        <div class="floating-flower-decor pos-4">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <circle cx="50" cy="50" r="24" fill="#A7D0EA" opacity="0.8"/>
+                <ellipse cx="50" cy="22" rx="12" ry="15" fill="#F4CAD3" opacity="0.85"/>
+                <ellipse cx="50" cy="78" rx="12" ry="15" fill="#F4CAD3" opacity="0.85"/>
+                <circle cx="50" cy="50" r="8" fill="#FFF8E7"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Lapisan Kelopak Bunga Melayang Bebas -->
+    <div id="floral-ambient-layer" class="floral-ambient-layer"></div>
+
+    <!-- Lapisan Hujan Bunga Penuh Saat Ganti Halaman -->
+    <div id="floral-shower-layer" class="floral-shower-layer"></div>
+
+    <!-- Lapisan Percikan Bunga & Hati Saat Layar Diklik/Disentuh -->
+    <div id="floral-fountain-layer" class="floral-fountain-layer"></div>
 
     <!-- ========================================================
-         TOP STORY STEPPER HEADER (8 SLIDES)
+         TOP STEPPER HEADER (8 BAB PERJALANAN)
          ======================================================== -->
-    <header class="couple-header">
-        <div class="couple-header-inner">
-            <div class="brand-badge">
-                <span>💘</span>
-                <span>Ayang Story</span>
-            </div>
-
-            <!-- Stepper indicators for 8 Slides -->
-            <div class="couple-stepper-row">
-                <div class="couple-stepper-item active" data-step="1" onclick="goToSlide(1)" title="1. Cover"></div>
-                <div class="couple-stepper-item" data-step="2" onclick="goToSlide(2)" title="2. Love Meter"></div>
-                <div class="couple-stepper-item" data-step="3" onclick="goToSlide(3)" title="3. Kue 3D"></div>
-                <div class="couple-stepper-item" data-step="4" onclick="goToSlide(4)" title="4. Kenangan"></div>
-                <div class="couple-stepper-item" data-step="5" onclick="goToSlide(5)" title="5. Kuis"></div>
-                <div class="couple-stepper-item" data-step="6" onclick="goToSlide(6)" title="6. Kupon Cinta"></div>
-                <div class="couple-stepper-item" data-step="7" onclick="goToSlide(7)" title="7. Buket Bunga"></div>
-                <div class="couple-stepper-item" data-step="8" onclick="goToSlide(8)" title="8. Kado"></div>
-            </div>
-
-            <button id="btn-couple-music-toggle" class="btn-couple-music">
-                <span>🎵</span> <span>BGM: Nyala</span>
-            </button>
+    <header class="cute-top-header">
+        <div class="brand-capsule">
+            <span>🌸</span>
+            <span>Bestie Story</span>
         </div>
 
-        <!-- Smooth Progress Strip -->
-        <div class="couple-progress-strip">
-            <div id="couple-progress-fill" class="couple-progress-fill"></div>
+        <div class="header-stepper-row">
+            <div class="step-indicator-pill active" data-step="1" title="1. Kado Gemes"></div>
+            <div class="step-indicator-pill" data-step="2" title="2. Selamat Ultah"></div>
+            <div class="step-indicator-pill" data-step="3" title="3. 5 Alasan Bersyukur"></div>
+            <div class="step-indicator-pill" data-step="4" title="4. Tiup Lilin Bento"></div>
+            <div class="step-indicator-pill" data-step="5" title="5. Jemuran Polaroid"></div>
+            <div class="step-indicator-pill" data-step="6" title="6. Mesin Doa"></div>
+            <div class="step-indicator-pill" data-step="7" title="7. Buket Bunga"></div>
+            <div class="step-indicator-pill" data-step="8" title="8. Surat & WhatsApp"></div>
+        </div>
+
+        <div>
+            <span id="step-counter-badge" class="step-counter-badge">1 / 8</span>
         </div>
     </header>
 
     <!-- ========================================================
-         MAIN STORY VIEWPORT (8 FULL-SCREEN SLIDES)
+         MAIN STORY VIEWPORT (8 FULL-SCREEN SLIDES - NO SCROLL)
          ======================================================== -->
-    <main class="couple-viewport">
+    <main class="cute-main-viewport">
 
         <!-- ====================================================
-             SLIDE 1: COVER SAMBUTAN SPESIAL AYANG
+             BAB 1: KADO GEMES BERPITA (TAP TO UNWRAP)
              ==================================================== -->
-        <section id="couple-slide-1" class="story-slide-screen active">
-            <div class="slide-inner-card">
-                <span id="slide1-badge" class="slide-badge-pill">✨ OFFICIAL BIRTHDAY OF MY FAVORITE PERSON ✨</span>
+        <section id="slide-1" class="cute-slide-stage active">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">🌸 SPECIAL FOR YOU MA BESTTT 🎁</span>
 
-                <div class="slide1-couple-avatar">🥰💌</div>
-
-                <h1 class="slide-main-title">
-                    Happy Level Up,<br>
-                    <span class="highlight-couple js-name">Nabila Aurelia</span>!
-                    <span class="age-badge-circle js-age-badge">Level 21</span>
-                </h1>
-
-                <p id="slide1-sub" class="slide-lead-text">
-                    Hari ini semesta libur berputar sebentar demi merayakan ulang tahun manusia paling lucu, paling gemesin, dan paling ngangenin di dunia ini!
+                <h1 class="cute-main-title">Ada Paket Kado Spesial Buatmu!</h1>
+                <p class="cute-subtext">
+                    Tarik atau ketuk pita kado gemes di bawah ini untuk membuka kejutan di dalamnya:
                 </p>
 
-                <div id="slide1-quote" class="slide1-funny-quote">
-                    “Terima kasih sudah lahir ke dunia ini, dan terima kasih sudah memilihku jadi pasanganmu (pilihan yang sangat tepat tentunya haha)!” 💖
+                <!-- Interactive 3D Gift Box -->
+                <div id="cute-gift-box-stage" class="gift-box-interactive-stage" title="Ketuk kado untuk membuka!">
+                    <div class="gift-3d-scene">
+                        <div class="gift-3d-box">
+                            <!-- Tutup kotak (lid) -->
+                            <div class="gift-lid">
+                                <div class="gift-lid-face gift-lid-front">
+                                    <div class="ribbon-v"></div><div class="ribbon-h"></div>
+                                </div>
+                                <div class="gift-lid-face gift-lid-back"></div>
+                                <div class="gift-lid-face gift-lid-left"></div>
+                                <div class="gift-lid-face gift-lid-right"></div>
+                                <div class="gift-lid-face gift-lid-top">
+                                    <div class="ribbon-v"></div><div class="ribbon-h"></div>
+                                    <div class="bow-on-top">🎀</div>
+                                </div>
+                            </div>
+                            <!-- Badan kotak (base) -->
+                            <div class="gift-base">
+                                <div class="gift-base-face gift-base-front">
+                                    <div class="ribbon-v"></div><div class="ribbon-h"></div>
+                                </div>
+                                <div class="gift-base-face gift-base-back"></div>
+                                <div class="gift-base-face gift-base-left"></div>
+                                <div class="gift-base-face gift-base-right"></div>
+                                <div class="gift-base-face gift-base-bottom"></div>
+                            </div>
+                        </div>
+
+                        <!-- Partikel melompat dari dalam kotak -->
+                        <div class="gift-particles-layer">
+                            <span class="gp gp-1">💖</span>
+                            <span class="gp gp-2">🎀</span>
+                            <span class="gp gp-3">✨</span>
+                            <span class="gp gp-4">🌸</span>
+                            <span class="gp gp-5">💝</span>
+                            <span class="gp gp-6">⭐</span>
+                            <span class="gp gp-7">🎁</span>
+                            <span class="gp gp-8">💕</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div style="font-family: var(--font-heading); font-size: 0.92rem; font-weight: 700; color: var(--pink-500); margin: 0.8rem 0 1.2rem;">
-                    Perjalanan cinta kita: <strong class="js-duration">730 Hari Indah</strong> bersama <span class="js-sender-nick">Daffa</span> ❤️
+                <div class="gift-tap-hint">
+                    ✨ Ketuk pita kado ini buat buka! ✨
+                    Jangan lupa tap-tap layar ada banyak bunga dan cinta untukmu.
                 </div>
 
-                <div class="story-nav-buttons-row" style="justify-content: center;">
-                    <button class="btn-primary-couple" onclick="goToSlide(2)">
-                        <span>Mulai Petualangan Cinta 🚀 ➡️</span>
+                <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 14px;">
+                    Paket rahasia untuk  <strong class="js-name">Indah</strong> 👭🌸
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             BAB 2: SAMBUTAN ULANG TAHUN GEMES & HANGAT
+             ==================================================== -->
+        <section id="slide-2" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">✨ HAPPY BIRTHDAY TO MY BEST FRIEND ✨</span>
+
+                <div class="s2-crown-avatar">👑🌸</div>
+
+                <h2 class="cute-main-title">
+                    Aaaaa Selamat Ulang Tahun,<br>
+                    <span class="highlight-gradient-text js-name">Indah Bodoll</span>!
+                </h2>
+
+                <div class="friendship-counter-pill">
+                    👭 Persahabatan Manis Selama bertahun-tahun, mariii berteman lebih lama <span class="js-duration"> </span>
+                </div>
+
+                <p class="cute-subtext">
+                    Hari ini semesta turut merayakan ulang tahun muu anak  baik, cantik, dan ceriaa!
+                </p>
+
+                <div class="sweet-quote-bubble">
+                    “Di antara banyaknya orang yang datang dan pergi, bersyukur banget bisa kenal dan punya sahabat sepertimu. Tetap jadi diri sendiri yang selalu punya cara bikin suasana lebih seru. Semoga bahagiamu selalu banyak, ya!” 💗🌷” 💖🌸
+                </div>
+
+                <div class="cute-nav-row" style="justify-content: center;">
+                    <button class="btn-bouncy-primary" onclick="goToSlide(3)">
+                        <span>5 Hal tentang Kamu 💖 ➡️</span>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- ====================================================
-             SLIDE 2: KALKULATOR KADAR BUCIN (LOVE METER)
+             BAB 3: 5 STICKY NOTES BERSYUKUR PUNYA KAMU
              ==================================================== -->
-        <section id="couple-slide-2" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill">HALAMAN 2 DARI 8 • LOVE METER 💘</span>
+        <section id="slide-3" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">BAB 3 DARI 8 • 💖</span>
 
-                <h2 class="slide-main-title">Tes Kadar Bucin &amp; Sayang 📈</h2>
-                <p class="slide-lead-text">
-                    Banyak yang nanya seberapa sayang sih aku sama kamu? Coba ketuk tombol di bawah ini berkali-kali untuk mengukurnya:
+                <h2 class="cute-main-title">Indah ituuuu </h2>
+                <p class="cute-subtext">
+                    Ketuk setiap catatan pastel di bawah ini yaa:
                 </p>
 
-                <div class="love-meter-card">
-                    <div id="love-meter-heart" class="love-heart-graphic">💖</div>
-                    <div id="love-meter-number" class="love-meter-display">0%</div>
-
-                    <div class="love-progress-track">
-                        <div id="love-meter-fill" class="love-progress-fill"></div>
+                <div class="sticky-notes-stack">
+                    <!-- Note 1 -->
+                    <div class="sticky-note-item open">
+                        <div class="sticky-header-row">
+                            <span class="sticky-icon">✨</span>
+                            <span class="sticky-title">Receh banget</span>
+                            <span class="sticky-arrow">▶</span>
+                        </div>
+                        <div class="sticky-body-text">
+                            Orangnya ceria, gampang ketawa, dan selalu punya lawakan yang kadang nggak ketebak
+                        </div>
                     </div>
 
-                    <button id="btn-boost-love-meter" class="btn-boost-love">
-                        <span>👆 Tambah Rasa Sayang!</span>
-                    </button>
+                    <!-- Note 2 -->
+                    <div class="sticky-note-item">
+                        <div class="sticky-header-row">
+                            <span class="sticky-icon">🫂</span>
+                            <span class="sticky-title">Telinga yang baik Saat Aku Butuh Curhat</span>
+                            <span class="sticky-arrow">▶</span>
+                        </div>
+                        <div class="sticky-body-text">
+                            Kamu selalu dengerin curhatanku dari yang penting sampai yang gak jelas sekalipun!
+                            juga  selaluu respon akuu walau kita jarang bgt yaa chatann sekarang, tenggelam di dunia masing".
+                        </div>
+                    </div>
 
-                    <div id="love-meter-status-msg" class="love-meter-overflow-msg"></div>
+                    <!-- Note 3 -->
+                    <div class="sticky-note-item">
+                        <div class="sticky-header-row">
+                            <span class="sticky-icon">🍕</span>
+                            <span class="sticky-title">Partner  &amp; Ghibah Nomor Satu</span>
+                            <span class="sticky-arrow">▶</span>
+                        </div>
+                        <div class="sticky-body-text">
+                            Lumayan bisa dapet gosip baru dari indah wkwk Bocah ini bisa aja dapet info gosip 
+                        </div>
+                    </div>
+
+                    <!-- Note 4 -->
+                    <div class="sticky-note-item">
+                        <div class="sticky-header-row">
+                            <span class="sticky-icon">🌷</span>
+                            <span class="sticky-title">No jaim jaim</span>
+                            <span class="sticky-arrow">▶</span>
+                        </div>
+                        <div class="sticky-body-text">
+                            Apa adanya, nggak banyak jaim, dan punya cara sendiri buat bikin orang nyaman di dekatnya
+                        </div>
+                    </div>
+
+                    <!-- Note 5 -->
+                    <div class="sticky-note-item">
+                        <div class="sticky-header-row">
+                            <span class="sticky-icon">👑</span>
+                            <span class="sticky-title">Random</span>
+                            <span class="sticky-arrow">▶</span>
+                        </div>
+                        <div class="sticky-body-text">
+                            tiba - tiba nyeplos omongan aneh dan kelakuannya jg kadang aneh hahah tp asikk dan luchuu
+                        </div>
+                    </div>
                 </div>
 
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(1)">
-                        <span>⬅️ Cover</span>
+                <div class="cute-nav-row">
+                    <button class="btn-bouncy-secondary" onclick="goToSlide(2)">
+                        <span>⬅️ Sambutan</span>
                     </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(3)">
-                        <span>Lanjut ke Kue Ulang Tahun 🎂 ➡️</span>
+                    <button class="btn-bouncy-primary" onclick="goToSlide(4)">
+                        <span>Tiup Lilin Bareng 🎂 ➡️</span>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- ====================================================
-             SLIDE 3: 3D CAKE & TIUP LILIN
+             BAB 4: KOREAN BENTO CAKE & TIUP LILIN
              ==================================================== -->
-        <section id="couple-slide-3" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill">HALAMAN 3 DARI 8 • RITUAL TIUP LILIN 🕯️</span>
+        <section id="slide-4" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">BAB 4 DARI 8 • RITUAL TIUP LILIN 🎂🕯️</span>
 
-                <h2 class="slide-main-title">Make a Wish &amp; Tiup Lilin 🎂</h2>
-                <p class="slide-lead-text">
-                    Drag untuk memutar kue 360°. Pejamkan mata, bayangkan wajah ganteng/cantik aku, buat harapan terbaikmu, lalu tekan tombol tiup!
+                <h2 class="cute-main-title">Make a Wish Bareng Aku!</h2>
+                <p class="cute-subtext">
+                    Pejamkan mata sejenak, bayangkan impian terbesarmu di usia baru ini, lalu tiup lilinnya:
                 </p>
 
-                <div id="couple-cake-status" class="cake-status-badge">
-                    🕯️ Lilin Menyala! Drag untuk putar 360° &amp; Klik lilin untuk tiup
+                <!-- Korean Bento Cake - Illustrated 3D Style -->
+                <div class="bento-cake-container">
+
+                    <div class="cake-illus-wrap">
+
+                        <!-- Api lilin (tetap pakai id lama agar JS jalan) -->
+                        <div id="cute-candle-flame" class="cute-candle-flame" title="Ketuk api lilin untuk meniup">
+                            <div class="flame-spark"></div>
+                            <span class="candle-love-smoke">💖</span>
+                        </div>
+
+                        <!-- Lilin illustrated -->
+                        <div class="candle-illus">
+                            <div class="candle-body">
+                                <div class="candle-stripe"></div>
+                                <div class="candle-stripe"></div>
+                                <div class="candle-stripe"></div>
+                                <div class="candle-shine"></div>
+                            </div>
+                            <div class="candle-top-cap"></div>
+                            <div class="candle-shadow-side"></div>
+                        </div>
+
+                        <!-- Kue illustrated (2 layer) -->
+                        <div class="cake-illus">
+
+                            <!-- Layer atas: frosting -->
+                            <div class="cake-frosting-layer">
+                                <div class="frosting-top">
+                                    <!-- Cream drip kiri kanan -->
+                                    <div class="cream-drip drip-1"></div>
+                                    <div class="cream-drip drip-2"></div>
+                                    <div class="cream-drip drip-3"></div>
+                                    <!-- Strawberry di atas -->
+                                    <span class="cake-deco-berry left-berry">🍓</span>
+                                    <span class="cake-deco-berry right-berry">🍓</span>
+                                </div>
+                                <div class="frosting-body">
+                                    <div class="frosting-shine"></div>
+                                    <div class="frosting-text">
+                                        <span class="cake-writing">Happy Birthday</span>
+                                        <span class="cake-writing">Bestie 🌸</span>
+                                    </div>
+                                    <!-- Sisi kanan (depth) -->
+                                    <div class="frosting-side-right"></div>
+                                </div>
+                                <!-- Bottom edge ellipse -->
+                                <div class="frosting-bottom-edge"></div>
+                            </div>
+
+                            <!-- Layer bawah: sponge -->
+                            <div class="cake-sponge-layer">
+                                <div class="sponge-top-edge"></div>
+                                <div class="sponge-body">
+                                    <div class="sponge-shine"></div>
+                                    <!-- Sisi kanan (depth) -->
+                                    <div class="sponge-side-right"></div>
+                                </div>
+                                <div class="sponge-bottom-edge"></div>
+                            </div>
+
+                            <!-- Piring -->
+                            <div class="cake-plate-illus">
+                                <div class="plate-body">
+                                    <div class="plate-shine"></div>
+                                </div>
+                                <div class="plate-shadow"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
                 </div>
-
-                <!-- 3D Three.js Cake Viewport -->
-                <div id="couple-cake-viewport" class="couple-cake-viewport"></div>
-
                 <div>
-                    <button id="btn-couple-blow" class="btn-primary-couple">
-                        <span>🕯️ Tiup Lilin 3D Sekarang!</span>
+                    <button id="btn-blow-cake" class="btn-bouncy-primary">
+                        <span>🕯️ Tiup Lilin &amp; Panjatkan Doa</span>
                     </button>
                 </div>
 
-                <div id="couple-cake-wish-box" class="cake-wish-reveal">
-                    ✨ <strong>Doamu telah meluncur ke langit!</strong> Semoga bahagia selalu, makin sayang sama aku, dan rezekimu lancar terus ya sayang! 🕊️
+                <div id="wish-reveal-toast" class="wish-reveal-toast">
+                    ✨ <strong>Lilin Padam!</strong> Semua impian, doa, dan harapan indahmu melesat ke langit semesta! Semoga diijabah satu per satu ya bidadari manis! 🕊️🌸💙
                 </div>
 
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(2)">
-                        <span>⬅️ Love Meter</span>
+                <div class="cute-nav-row">
+                    <button class="btn-bouncy-secondary" onclick="goToSlide(3)">
+                        <span>⬅️ Hal Bersyukur</span>
                     </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(4)">
-                        <span>Buka Lembaran Kenangan 📸 ➡️</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================
-             SLIDE 4: GALERI KENANGAN "MOMEN MANIS & RANDOM KITA"
-             ==================================================== -->
-        <section id="couple-slide-4" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill">HALAMAN 4 DARI 8 • JEJAK MEMORI 📸</span>
-
-                <h2 class="slide-main-title">Momen Manis &amp; Random Kita 🎞️</h2>
-                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
-                    Kumpulan memori di mana kita tertawa bareng, makan bareng, dan bikin momen gak terlupakan:
-                </p>
-
-                <!-- Tab Switcher -->
-                <div class="gallery-tabs-row">
-                    <button id="couple-tab-photos" class="tab-btn active">📸 Foto Polaroid</button>
-                    <button id="couple-tab-video" class="tab-btn">🎬 Video Lucu Kita</button>
-                </div>
-
-                <!-- Photos View -->
-                <div id="couple-view-photos">
-                    <div id="couple-polaroid-grid" class="couple-polaroid-grid">
-                        <!-- Hydrated from config.js -->
-                    </div>
-                </div>
-
-                <!-- Video View -->
-                <div id="couple-view-video" style="display: none;">
-                    <div id="couple-video-embed" class="couple-video-box">
-                        <!-- Embedded Video -->
-                    </div>
-                </div>
-
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(3)">
-                        <span>⬅️ Kue 3D</span>
-                    </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(5)">
-                        <span>Kuis Kejujuran Hubungan 🤫 ➡️</span>
+                    <button class="btn-bouncy-primary" onclick="goToSlide(5)">
+                        <span>Jemuran Foto 📸 ➡️</span>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- ====================================================
-             SLIDE 5: KUIS KEJUJURAN HUBUNGAN ("SIAPA YANG PALING...")
+             BAB 5: JEMURAN POLAROID KENANGAN (6 FOTO GANTUNG)
              ==================================================== -->
-        <section id="couple-slide-5" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill">HALAMAN 5 DARI 8 • KUIS KEJUJURAN 🤫</span>
+        <section id="slide-5" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">BAB 5 DARI 8 • GALERI INDAH  📸🧺</span>
 
-                <h2 class="slide-main-title">Kuis Kejujuran Hubungan 🤣</h2>
-                <p class="slide-lead-text">
-                    Jawab dengan jujur ya ayang, jangan ada dusta di antara kita!
+                <h2 class="cute-main-title">Potret Manis di Tali Kenangan</h2>
+                <p class="cute-subtext">
+                    Ketuk foto polaroid mana saja untuk melihat potret cantikmuu:
                 </p>
 
-                <div id="couple-quiz-container" class="couple-quiz-list">
-                    <!-- Hydrated from config.js -->
-                </div>
+                <!-- Clothesline with 6 Polaroids -->
+                <div class="clothesline-wrapper">
+                    <div class="clothesline-rope"></div>
 
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(4)">
-                        <span>⬅️ Kenangan</span>
-                    </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(6)">
-                        <span>Klaim Kupon Cinta 🎫 ➡️</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================
-             SLIDE 6: BUKU KUPON CINTA PASANGAN (BISA DI-KLAIM!)
-             ==================================================== -->
-        <section id="couple-slide-6" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill" style="background: var(--butter-yellow); color: #854d0e; border-color: #fef08a;">
-                    HALAMAN 6 DARI 8 • KUPON CINTA 🎫
-                </span>
-
-                <h2 class="slide-main-title">Buku Kupon Cinta Resmi ✨</h2>
-                <p class="slide-lead-text">
-                    Ketuk kupon di bawah ini untuk mengklaimnya! Berlaku seumur hidup tanpa masa kedaluwarsa:
-                </p>
-
-                <!-- Coupons Grid -->
-                <div id="couple-coupons-grid" class="couple-coupons-grid">
-                    <!-- Hydrated from config.js -->
-                </div>
-
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(5)">
-                        <span>⬅️ Kuis Kejujuran</span>
-                    </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(7)">
-                        <span>Terima Buket Bunga 💐 ➡️</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================
-             SLIDE 7: BUKET BUNGA MEKAR & PELUK VIRTUAL
-             ==================================================== -->
-        <section id="couple-slide-7" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill" style="background: var(--pink-100); color: var(--pink-500); border-color: var(--pink-300);">
-                    HALAMAN 7 DARI 8 • BUKET CINTA 💐
-                </span>
-
-                <h2 class="slide-main-title">Sebuket Doa &amp; Peluk Hangat 🌸</h2>
-                <p class="slide-lead-text" style="margin-bottom: 0.8rem;">
-                    Buket bunga abadi ini dipersembahkan khusus untuk mewarnai hari bahagiamu:
-                </p>
-
-                <div class="bouquet-visual-card">
-                    <div class="flower-bouquet-graphic">💐</div>
-                    <span class="flower-ribbon-tag">SPECIAL BLOSSOM BOUQUET FOR AYANG</span>
-
-                    <p class="flower-romantic-text">
-                        Kuberikan buket bunga abadi ini untukmu. Seperti kelopak bunga yang selalu mekar indah, semoga kamu selalu dikelilingi kebahagiaan, dijauhkan dari hal-hal yang bikin sedih, dan selalu merasa dicintai.
-                    </p>
-
-                    <p class="flower-quote-author">
-                        “In a room full of art, I would still stare at you.” 💖
-                    </p>
-
-                    <button id="btn-couple-rain-hearts" class="btn-primary-couple" style="margin-top: 1rem;">
-                        <span>💖 Kirim Ribuan Peluk &amp; Cium</span>
-                    </button>
-                </div>
-
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(6)">
-                        <span>⬅️ Kupon Cinta</span>
-                    </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(8)">
-                        <span>Buka Kado Utama &amp; Surat 🎁 ➡️</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================
-             SLIDE 8: KADO SPESIAL & SURAT CINTA PENUTUP
-             ==================================================== -->
-        <section id="couple-slide-8" class="story-slide-screen">
-            <div class="slide-inner-card">
-                <span class="slide-badge-pill" style="background: var(--pink-100); color: var(--pink-500); border-color: var(--pink-300);">
-                    HALAMAN 8 DARI 8 • KADO UTAMA 🎁
-                </span>
-
-                <h2 class="slide-main-title">Kado Spesial &amp; Surat Dari Hatiku 💌</h2>
-                <p class="slide-lead-text" style="margin-bottom: 0.5rem;">
-                    Ada kado kejutan yang tersimpan di dalam sini untukmu:
-                </p>
-
-                <div class="gift-interactive-wrapper">
-                    <div id="couple-gift-box" class="gift-box-stage" title="Klik untuk membuka kado!">
-                        🎁
-                    </div>
-                    <p id="couple-gift-hint" style="color: var(--pink-500); font-weight: 700; font-size: 0.9rem;">
-                        (Ketuk kotak kado di atas untuk membukanya ✨)
-                    </p>
-
-                    <!-- Revealed Content After Tap -->
-                    <div id="couple-gift-opened" class="gift-revealed-card">
-                        <span class="gift-voucher-badge">VOUCHER SPESIAL DARI AYANG 🎫</span>
-                        <h3 id="slide8-gift-title" class="gift-voucher-title">
-                            Tiket Staycation &amp; Romantic Dinner Berdua!
-                        </h3>
-                        <p id="slide8-gift-desc" class="gift-voucher-desc">
-                            Voucher ini resmi berlaku untuk kita berdua healing santai! Plus kado fisik rahasia yang udah kukirim ke rumahmu 📦✨
-                        </p>
-
-                        <!-- Long Emotional Closing Letter -->
-                        <div class="gift-letter-box">
-                            <strong style="color: var(--pink-500); display: block; margin-bottom: 0.4rem;">
-                                Surat Spesial dari <span class="js-sender-nick">Daffa</span>:
-                            </strong>
-                            <p id="slide8-letter">
-                                Selamat ulang tahun sayangku. Terima kasih sudah menjadi rumah ternyaman buat aku pulang, terima kasih sudah menerima segala kurang dan lebihku. Di usiamu yang baru ini, jadilah pribadi yang paling bahagia ya. Aku akan selalu ada di sampingmu untuk mendukung semua mimpimu. I love you to the moon and back! ❤️
-                            </p>
+                    <div class="polaroid-cards-grid">
+                        <!-- Polaroid 1 -->
+                        <div class="polaroid-tile" data-id="1">
+                            <div class="wooden-clip-pin"></div>
+                            <div class="polaroid-image-frame">
+                                <img src="assets/photos/polaroid1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80';" alt="Awal Kenal" loading="lazy">
+                            </div>
+                            <div class="polaroid-tile-caption">Pose gimana pun tetep cantik kan gue</div>
                         </div>
 
-                        <!-- Direct WhatsApp Thank You Button -->
-                        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                            <a id="btn-couple-wa-thanks" href="#" target="_blank" class="btn-whatsapp-couple-thanks">
-                                <span>💬 Balas WhatsApp ke <span class="js-sender-nick">Ayang</span></span>
-                            </a>
-                            <button class="btn-secondary-couple" onclick="goToSlide(1)">
-                                <span>🔄 Ulangi Cerita Dari Awal</span>
-                            </button>
+                        <!-- Polaroid 2 -->
+                        <div class="polaroid-tile" data-id="2">
+                            <div class="wooden-clip-pin"></div>
+                            <div class="polaroid-image-frame">
+                                <img src="assets/photos/polaroid2.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80';" alt="Deep Talk" loading="lazy">
+                            </div>
+                            <div class="polaroid-tile-caption">Nongki duls di Kafe ☕</div>
+                        </div>
+
+                        <!-- Polaroid 3 -->
+                        <div class="polaroid-tile" data-id="3">
+                            <div class="wooden-clip-pin"></div>
+                            <div class="polaroid-image-frame">
+                                <img src="assets/photos/polaroid3.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';" alt="Trip Dadakan" loading="lazy">
+                            </div>
+                            <div class="polaroid-tile-caption">Cakep banget make up nya, sayang ga di abadiin wkwk</div>
+                        </div>
+
+                        <!-- Polaroid 4 -->
+                        <div class="polaroid-tile" data-id="4">
+                            <div class="wooden-clip-pin"></div>
+                            <div class="polaroid-image-frame">
+                                <img src="assets/photos/polaroid4.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80';" alt="Tawa Lepas" loading="lazy">
+                            </div>
+                            <div class="polaroid-tile-caption">Wlee pokoknya gue cakep 😆</div>
+                        </div>
+
+                        <!-- Polaroid 5 -->
+                        <div class="polaroid-tile" data-id="5">
+                            <div class="wooden-clip-pin"></div>
+                            <div class="polaroid-image-frame">
+                                <img src="assets/photos/polaroid5.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80';" alt="Pose Konyol" loading="lazy">
+                            </div>
+                            <div class="polaroid-tile-caption">Nongki part xxx 🤪</div>
+                        </div>
+
+                        <!-- Polaroid 6 -->
+                        <div class="polaroid-tile" data-id="6">
+                            <div class="wooden-clip-pin"></div>
+                            <div class="polaroid-image-frame">
+                                <img src="assets/photos/polaroid6.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80';" alt="Bangga Banget" loading="lazy">
+                            </div>
+                            <div class="polaroid-tile-caption">Sekian i love my self so much! 👑</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="story-nav-buttons-row">
-                    <button class="btn-secondary-couple" onclick="goToSlide(7)">
-                        <span>⬅️ Buket Bunga</span>
+                <div class="cute-nav-row">
+                    <button class="btn-bouncy-secondary" onclick="goToSlide(4)">
+                        <span>⬅️ Tiup Lilin</span>
                     </button>
-                    <button class="btn-primary-couple" onclick="goToSlide(1)">
-                        <span>Kembali ke Halaman 1 🚀</span>
+                    <button class="btn-bouncy-primary" onclick="goToSlide(6)">
+                        <span>Mesin Doa 🎰 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             BAB 6: MESIN DOA & KAPSUL HARAPAN (WISH MACHINE)
+             ==================================================== -->
+        <section id="slide-6" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">BAB 6 DARI 8 • MESIN DOA SAHABAT 🎰✨</span>
+
+                <h2 class="cute-main-title">Tarik Kapsul Harapanmu!</h2>
+                <p class="cute-subtext">
+                    Tarik tuas mesin kapsul di bawah untuk mengeluarkan doa keberuntungan untuk usiamu yang baru:
+                </p>
+
+                <div class="wish-machine-container">
+
+                    <!-- Mesin Gacha CSS Lucu -->
+                    <div class="gacha-machine">
+
+                        <!-- Kepala mesin (bulat besar, kaca bening) -->
+                        <div class="gacha-globe">
+                            <div class="gacha-globe-shine"></div>
+                            <div class="gacha-globe-shine2"></div>
+                            <!-- Kapsul-kapsul di dalam bola kaca -->
+                            <div class="gacha-capsule gc-1">💖</div>
+                            <div class="gacha-capsule gc-2">🌸</div>
+                            <div class="gacha-capsule gc-3">⭐</div>
+                            <div class="gacha-capsule gc-4">💝</div>
+                            <div class="gacha-capsule gc-5">✨</div>
+                        </div>
+
+                        <!-- Badan mesin -->
+                        <div class="gacha-body">
+                            <div class="gacha-body-shine"></div>
+                            <!-- Lubang keluarnya kapsul -->
+                            <div class="gacha-slot">
+                                <div class="gacha-slot-flap"></div>
+                            </div>
+                            <!-- Tuas -->
+                            <div class="gacha-lever-wrap">
+                                <div class="gacha-lever-arm">
+                                    <div class="gacha-lever-ball"></div>
+                                </div>
+                            </div>
+                            <!-- Label -->
+                            <div class="gacha-label">🌸 DOA<br>SAHABAT</div>
+                        </div>
+
+                        <!-- Kaki mesin -->
+                        <div class="gacha-feet">
+                            <div class="gacha-foot left"></div>
+                            <div class="gacha-foot right"></div>
+                        </div>
+
+                        <!-- Kapsul keluar saat diklik -->
+                        <div class="gacha-popped-capsule" id="gacha-popped">💖</div>
+                    </div>
+
+                    <div>
+                        <button id="btn-pull-capsule" class="btn-pull-capsule">
+                            <span>✨ Tarik Kapsul Doa Keberuntungan!</span>
+                        </button>
+                    </div>
+
+                    <!-- Popped Wish Card -->
+                    <div id="popped-wish-card" class="popped-wish-card">
+                        <span id="popped-wish-tag" style="font-size: 0.74rem; font-weight: 800; color: var(--rose-punch); letter-spacing: 0.06em;">KAPSUL HARAPAN</span>
+                        <h4 id="popped-wish-title" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); margin: 4px 0 6px;">Doamu Sedang Disiapkan!</h4>
+                        <p id="popped-wish-desc" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;"></p>
+                    </div>
+                </div>
+
+                <div class="cute-nav-row">
+                    <button class="btn-bouncy-secondary" onclick="goToSlide(5)">
+                        <span>⬅️ Jemuran Foto</span>
+                    </button>
+                    <button class="btn-bouncy-primary" onclick="goToSlide(7)">
+                        <span>Buket Bunga 💐 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             BAB 7: SEBUKET BUNGA CINTA ABADI (WORKSHOP BUKET)
+             ==================================================== -->
+        <section id="slide-7" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">BAB 7 DARI 8 • BUKET BUNGA ABADI 💐✨</span>
+
+                <h2 class="cute-main-title">Kutitipkan Bunga Ini Untukmu</h2>
+                <p class="cute-subtext">
+                    Pilih hingga 3 kuntum bunga di bawah ini untuk dirangkai menjadi buket cantik:
+                </p>
+
+                <!-- Flower Stem Pills -->
+                <div class="bouquet-selector-grid">
+                    <div class="flower-stem-pill" data-flower-id="hydrangea">
+                        <div class="stem-emoji">💠</div>
+                        <div class="stem-name-tag">Blue Hydrangea</div>
+                        <div class="stem-meaning-tag">Ketulusan</div>
+                    </div>
+                    <div class="flower-stem-pill" data-flower-id="mistyrose">
+                        <div class="stem-emoji">🌸</div>
+                        <div class="stem-name-tag">Misty Rose</div>
+                        <div class="stem-meaning-tag">Kasih Sayang</div>
+                    </div>
+                    <div class="flower-stem-pill" data-flower-id="cotton">
+                        <div class="stem-emoji">☁️</div>
+                        <div class="stem-name-tag">Fluffy Cotton</div>
+                        <div class="stem-meaning-tag">Kehangatan</div>
+                    </div>
+                    <div class="flower-stem-pill" data-flower-id="peony">
+                        <div class="stem-emoji">🌺</div>
+                        <div class="stem-name-tag">Pink Peony</div>
+                        <div class="stem-meaning-tag">Kemakmuran</div>
+                    </div>
+                    <div class="flower-stem-pill" data-flower-id="lavender">
+                        <div class="stem-emoji">🪻</div>
+                        <div class="stem-name-tag">Lavender</div>
+                        <div class="stem-meaning-tag">Ketenangan</div>
+                    </div>
+                </div>
+
+                <div class="bouquet-preview-box">
+                    <div id="bouquet-stems-row" class="bouquet-stems-row">
+                        <span style="font-size: 0.92rem; color: var(--text-muted);">Ketuk bunga di atas untuk mulai meracik ✨</span>
+                    </div>
+
+                    <button id="btn-wrap-bouquet" class="btn-bouncy-primary" style="margin-top: 10px; padding: 10px 22px;">
+                        <span>🎀 Ikat Buket dengan Pita Emas</span>
+                    </button>
+
+                    <p id="bouquet-wrap-result" style="display: none; font-size: 0.88rem; color: var(--text-dark); margin-top: 10px; font-weight: 600; line-height: 1.45;"></p>
+                </div>
+
+                <div class="cute-nav-row">
+                    <button class="btn-bouncy-secondary" onclick="goToSlide(6)">
+                        <span>⬅️ Mesin Doa</span>
+                    </button>
+                    <button class="btn-bouncy-primary" onclick="goToSlide(8)">
+                        <span>Surat &amp; Peluk Hangat 💌 ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             BAB 8: SURAT DARI HATI & BALASAN WHATSAPP
+             ==================================================== -->
+        <section id="slide-8" class="cute-slide-stage">
+            <div class="cute-card">
+                <div class="washi-tape-strip"></div>
+                <span class="cute-badge-pill">BAB 8 DARI 8 • DARI SUDUT TERDALAM HATIKU 💌🕊️</span>
+
+                <h2 class="cute-main-title">Sepucuk Surat Buat Sahabat Terbaikku</h2>
+                <p class="cute-subtext">
+                    Baca pelan-pelan yaa, jangan nangis dulu:
+                </p>
+
+                <!-- Warm Letter Scroll -->
+                <div class="warm-letter-scroll">
+                    <p class="letter-text-line">
+                        Hai <strong class="js-nickname">Indah </strong>,
+                    </p>
+                    <p class="letter-text-line">
+                        "Selamat memasuki usia 24 tahun. Semoga di usia yang baru ini, kariermu semakin berkembang, segala usaha dan kerja kerasmu mulai membuahkan hasil, rezekimu semakin lancar, dan setiap langkah yang kamu ambil selalu dipertemukan dengan kesempatan baik.
+                    </p>
+                    <p class="letter-text-line">
+                        Semoga segala hal baik selalu menyertai setiap langkahmu. Semoga hubunganmu, kariermu, dan semua impian yang sedang kamu perjuangkan diberikan kelancaran dan kebahagiaan. Semoga selalu dikelilingi cinta, dukungan, dan orang-orang yang tulus menyayangimu. You deserve all the happiness in the world! ❤️.
+                    </p>
+                    <p class="letter-text-line">
+                        Di hari spesialmu ini, doaku sederhana: semoga semesta selalu memperlakukanmu dengan lembut. Semoga bahagiamu selalu penuh, langkahmu selalu dimudahkan, dan air matamu hanya menetes karena rasa haru bahagia.
+                    </p>
+                    <p class="letter-text-line">
+                        Tetap jadi dirimu yang ceria, baik, dan menyenangkan. Jangan lupa menikmati hidup di tengah sibuknya mengejar mimpi. Semoga lebih banyak hal baik datang, lebih banyak alasan untuk tertawa, dan lebih banyak keinginan yang berhasil terwujud. So proud of you! Happy birthday! 💗 ❤️🌸💙❤️🌸💙
+                    </p>
+                    <div class="letter-sign-cute">
+                        — Dari <span class="js-sender-nick">Nuyy</span>, ✨
+                    </div>
+                </div>
+
+                <div style="margin: 16px 0 10px;">
+                    <a id="btn-send-whatsapp" class="btn-whatsapp-cute" target="_blank" rel="noopener">
+                        <span>💬</span> <span>Kirim Peluk &amp; Makasih ke Bestie</span>
+                    </a>
+                </div>
+
+                <div class="cute-nav-row" style="justify-content: center;">
+                    <button class="btn-bouncy-secondary" onclick="goToSlide(1)">
+                        <span>🔄 Ulangi Dari Awal</span>
                     </button>
                 </div>
             </div>
@@ -387,27 +821,26 @@
     </main>
 
     <!-- ========================================================
-         PHOTO LIGHTBOX MODAL
+         LIGHTBOX MODAL FOR POLAROIDS
          ======================================================== -->
-    <div id="couple-lightbox-modal" class="couple-lightbox-modal" onclick="closeCoupleLightbox()">
-        <div class="couple-lightbox-inner" onclick="event.stopPropagation()">
-            <button class="couple-lightbox-close" onclick="closeCoupleLightbox()">&times;</button>
-            <img id="couple-lightbox-img" src="" alt="Zoom Memory">
-            <div id="couple-lightbox-caption" style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--text-main);"></div>
+    <div id="cute-polaroid-modal" class="cute-modal-backdrop">
+        <div class="polaroid-lightbox-box">
+            <button id="btn-close-lightbox" class="btn-close-lightbox" title="Tutup">✕</button>
+
+            <img id="modal-full-img" class="modal-full-img" src="" alt="Polaroid Memory">
+
+            <div style="margin-top: 10px;">
+                <span id="modal-polaroid-date" style="font-size: 0.76rem; font-weight: 800; color: var(--rose-punch); letter-spacing: 0.08em; text-transform: uppercase;"></span>
+                <h3 id="modal-polaroid-caption" style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-dark); margin: 4px 0;"></h3>
+                <p id="modal-polaroid-story" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;"></p>
+            </div>
         </div>
     </div>
 
-    <!-- ========================================================
-         TOAST POPUP NOTIFICATION
-         ======================================================== -->
-    <div id="couple-toast-popup" class="couple-toast">
-        Notifikasi
-    </div>
-
-    <!-- Scripts -->
-    <script src="config.js"></script>
-    <script src="sound-engine.js"></script>
-    <script src="three-cake.js"></script>
-    <script src="couple-app.js"></script>
+    <!-- JavaScript Files -->
+    <script src="js/config.js"></script>
+    <script src="js/sound-engine.js"></script>
+    <script src="js/floral-engine.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

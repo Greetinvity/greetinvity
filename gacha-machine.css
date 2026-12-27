@@ -1,0 +1,324 @@
+/* ==========================================================================
+   GACHA-MACHINE.CSS  –  Mesin Kapsul Doa yang Lucu & Menggemaskan
+   ========================================================================== */
+
+/* ── Container mesin ── */
+.wish-machine-container {
+    background: linear-gradient(145deg, #FDF0F5, #EFF6FC);
+    border: 2px dashed var(--rose-blush);
+    border-radius: 24px;
+    padding: 20px 16px 16px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: visible;
+}
+
+/* ── Mesin Gacha ── */
+.gacha-machine {
+    position: relative;
+    width: 130px;
+    margin: 0 auto 10px;
+    animation: gachaBob 2.4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 10px 18px rgba(229,141,158,0.3));
+    cursor: default;
+}
+
+@keyframes gachaBob {
+    0%   { transform: translateY(0) rotate(0deg); }
+    40%  { transform: translateY(-7px) rotate(-1.5deg); }
+    70%  { transform: translateY(-5px) rotate(1deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* ══════════════ BOLA KACA (GLOBE) ══════════════ */
+.gacha-globe {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+        rgba(255,255,255,0.95) 0%,
+        rgba(255,230,240,0.85) 30%,
+        rgba(240,210,230,0.75) 60%,
+        rgba(200,170,210,0.6)  85%,
+        rgba(170,140,195,0.5)  100%);
+    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow:
+        0 4px 20px rgba(190,140,210,0.3),
+        inset 0 -8px 20px rgba(190,130,200,0.2),
+        inset 4px 4px 12px rgba(255,255,255,0.6);
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Highlight kaca besar */
+.gacha-globe-shine {
+    position: absolute;
+    top: 10px; left: 14px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.65);
+    filter: blur(4px);
+}
+
+/* Highlight kaca kecil */
+.gacha-globe-shine2 {
+    position: absolute;
+    top: 18px; left: 48px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    filter: blur(2px);
+}
+
+/* ── Kapsul di dalam bola ── */
+.gacha-capsule {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: capsuleFloat 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+}
+
+/* Posisi & delay tiap kapsul */
+.gc-1 { top: 20px; left: 22px;  animation-delay: 0s;    animation-duration: 2.1s; }
+.gc-2 { top: 50px; left: 10px;  animation-delay: 0.4s;  animation-duration: 1.9s; }
+.gc-3 { top: 15px; right: 18px; animation-delay: 0.7s;  animation-duration: 2.3s; }
+.gc-4 { top: 55px; right: 14px; animation-delay: 0.3s;  animation-duration: 2.0s; }
+.gc-5 { top: 36px; left: 42px;  animation-delay: 0.9s;  animation-duration: 1.8s; }
+
+@keyframes capsuleFloat {
+    0%   { transform: translateY(0)   rotate(-8deg) scale(1); }
+    50%  { transform: translateY(-5px) rotate(5deg) scale(1.08); }
+    100% { transform: translateY(2px)  rotate(-3deg) scale(0.95); }
+}
+
+/* ══════════════ BADAN MESIN ══════════════ */
+.gacha-body {
+    width: 100px;
+    height: 72px;
+    border-radius: 10px 10px 14px 14px;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.4) 0%,
+        #F4B8D0 15%,
+        #E898BC 45%,
+        #D878A8 70%,
+        #C86098 100%
+    );
+    margin: 0 auto;
+    position: relative;
+    overflow: visible;
+    box-shadow:
+        inset 8px 0 14px rgba(255,255,255,0.3),
+        inset -10px 0 16px rgba(160,50,100,0.2),
+        0 6px 16px rgba(200,96,152,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Highlight sisi kiri badan */
+.gacha-body-shine {
+    position: absolute;
+    left: 8px; top: 8px;
+    width: 12px; height: 50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: skewX(-5deg);
+    pointer-events: none;
+}
+
+/* Lubang keluarnya kapsul */
+.gacha-slot {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 20px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #2A1A2E, #3D2040);
+    box-shadow:
+        inset 0 3px 6px rgba(0,0,0,0.5),
+        0 2px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gacha-slot-flap {
+    width: 32px;
+    height: 8px;
+    background: linear-gradient(90deg, #F4A0C0, #E880B0);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Label di badan */
+.gacha-label {
+    position: absolute;
+    top: 8px;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Tuas (lever) */
+.gacha-lever-wrap {
+    position: absolute;
+    right: -22px;
+    top: 6px;
+}
+
+.gacha-lever-arm {
+    width: 8px;
+    height: 42px;
+    background: linear-gradient(to right, #F4D060, #E0B840);
+    border-radius: 4px;
+    box-shadow:
+        inset 2px 0 4px rgba(255,255,255,0.4),
+        inset -2px 0 4px rgba(0,0,0,0.15),
+        2px 2px 6px rgba(180,130,0,0.25);
+    position: relative;
+    animation: leverIdle 2.4s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+@keyframes leverIdle {
+    0%   { transform: rotate(0deg); }
+    40%  { transform: rotate(-12deg); }
+    100% { transform: rotate(4deg); }
+}
+
+/* Bola tuas */
+.gacha-lever-ball {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%,
+        #FFE8F0, #F4A0C0 45%, #E06090 85%);
+    border: 2px solid rgba(255,255,255,0.7);
+    box-shadow:
+        0 3px 8px rgba(220,100,140,0.4),
+        inset 2px 2px 4px rgba(255,255,255,0.5);
+    animation: leverBallGlow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes leverBallGlow {
+    0%   { box-shadow: 0 3px 8px rgba(220,100,140,0.4), inset 2px 2px 4px rgba(255,255,255,0.5); }
+    100% { box-shadow: 0 3px 14px rgba(220,100,140,0.7), 0 0 12px rgba(240,160,190,0.5), inset 2px 2px 4px rgba(255,255,255,0.5); }
+}
+
+/* ══════════════ KAKI MESIN ══════════════ */
+.gacha-feet {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    margin-top: -2px;
+}
+
+.gacha-foot {
+    width: 22px;
+    height: 12px;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, #C06090, #A04070);
+    box-shadow: 0 4px 8px rgba(140,40,80,0.25);
+}
+
+/* ══════════════ KAPSUL KELUAR (animasi pop) ══════════════ */
+.gacha-popped-capsule {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    font-size: 1.8rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    filter: drop-shadow(0 4px 8px rgba(229,141,158,0.6));
+}
+
+.gacha-popped-capsule.pop {
+    animation: capsulePop 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+@keyframes capsulePop {
+    0%   { transform: translateX(-50%) scale(0)   translateY(0);   opacity: 0; }
+    40%  { transform: translateX(-50%) scale(1.4) translateY(-20px); opacity: 1; }
+    70%  { transform: translateX(-50%) scale(0.9) translateY(-35px); opacity: 1; }
+    100% { transform: translateX(-50%) scale(0.6) translateY(-55px); opacity: 0; }
+}
+
+/* ══════════════ TOMBOL TARIK ══════════════ */
+.btn-pull-capsule {
+    background: linear-gradient(135deg, #F397A8 0%, #E06090 40%, #8EB8D6 100%);
+    color: #ffffff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 8px 20px rgba(229,141,158,0.4),
+        0 2px 0 rgba(0,0,0,0.08);
+    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+    z-index: 1;
+    animation: btnCapsulePulse 2.4s ease-in-out infinite;
+    letter-spacing: 0.01em;
+}
+
+@keyframes btnCapsulePulse {
+    0%, 100% { box-shadow: 0 8px 20px rgba(229,141,158,0.4), 0 2px 0 rgba(0,0,0,0.08); }
+    50%       { box-shadow: 0 10px 28px rgba(229,141,158,0.65), 0 0 0 5px rgba(229,141,158,0.14), 0 2px 0 rgba(0,0,0,0.08); }
+}
+
+.btn-pull-capsule:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 30px rgba(229,141,158,0.55);
+    animation: none;
+}
+.btn-pull-capsule:active {
+    transform: scale(0.95) translateY(2px);
+    animation: none;
+}
+
+/* ══════════════ WISH CARD ══════════════ */
+.popped-wish-card {
+    display: none;
+    background: linear-gradient(135deg, #fff8fa, #f0f8ff);
+    border: 2px solid var(--pastel-blue);
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    text-align: left;
+    box-shadow:
+        0 6px 20px rgba(158,197,222,0.2),
+        0 2px 8px rgba(229,141,158,0.1);
+}
+
+.popped-wish-card.active {
+    display: block;
+    animation: wishCardPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+@keyframes wishCardPop {
+    0%   { opacity: 0; transform: scale(0.7) translateY(10px); }
+    60%  { transform: scale(1.05) translateY(-3px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}

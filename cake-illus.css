@@ -1,0 +1,451 @@
+/* ==========================================================================
+   CAKE-ILLUS.CSS - ILLUSTRATED 3D BENTO CAKE (SOFT, CREAMY, REALISTIC)
+   ========================================================================== */
+
+.bento-cake-container {
+    position: relative;
+    width: 220px;
+    height: 230px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Seluruh ilustrasi kue mengambang */
+.cake-illus-wrap {
+    position: relative;
+    width: 200px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: cakeIllusFloat 3s ease-in-out infinite alternate;
+}
+@keyframes cakeIllusFloat {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+/* ══════════════════════════════════════
+   API LILIN (posisi absolut di atas lilin)
+══════════════════════════════════════ */
+.cute-candle-flame {
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 30;
+}
+
+.flame-spark {
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 35% 35%;
+    background: radial-gradient(ellipse at bottom,
+        #FFF9D0 0%, #FFD54F 30%, #FF8C00 65%, #FF3D00 92%);
+    box-shadow:
+        0 0 8px 2px #FFD54F,
+        0 0 18px 4px rgba(255,160,0,0.6),
+        0 0 30px 6px rgba(255,80,0,0.3);
+    animation: flameDance 0.65s infinite alternate ease-in-out;
+    position: relative;
+}
+
+/* Inti api (lebih terang) */
+.flame-spark::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 50%;
+    transform: translateX(-50%);
+    width: 7px; height: 10px;
+    border-radius: 50% 50% 40% 40%;
+    background: rgba(255,255,220,0.85);
+}
+
+@keyframes flameDance {
+    0%   { transform: scale(1)    rotate(-4deg) skewX(0deg); }
+    40%  { transform: scale(1.08) rotate(2deg)  skewX(2deg); }
+    100% { transform: scale(1.14) rotate(5deg)  skewX(-2deg); }
+}
+
+.cute-candle-flame.blown .flame-spark { display: none; }
+.candle-love-smoke {
+    display: none;
+    position: absolute;
+    top: -18px; left: -2px;
+    font-size: 1.4rem;
+}
+.cute-candle-flame.blown .candle-love-smoke {
+    display: block;
+    animation: smokeLoveFly 1.2s forwards;
+}
+@keyframes smokeLoveFly {
+    0%   { opacity: 1; transform: translateY(0) scale(0.6); }
+    100% { opacity: 0; transform: translateY(-36px) scale(1.7); }
+}
+
+/* ══════════════════════════════════════
+   LILIN ILLUSTRATED (silinder bergaris)
+══════════════════════════════════════ */
+.candle-illus {
+    position: relative;
+    width: 16px;
+    height: 54px;
+    margin-bottom: -1px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.candle-body {
+    width: 14px;
+    height: 50px;
+    border-radius: 4px 4px 3px 3px;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.4) 0%,
+        #BDE0F5 15%,
+        #8EC8E8 50%,
+        #6EB0D8 70%,
+        #5090B8 100%
+    );
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 2px 0 5px rgba(255,255,255,0.5),
+        inset -3px 0 8px rgba(50,100,160,0.25),
+        0 2px 10px rgba(100,160,210,0.35);
+}
+
+/* Garis diagonal stripe */
+.candle-stripe {
+    position: absolute;
+    left: -6px;
+    width: 28px;
+    height: 5px;
+    background: rgba(255,255,255,0.38);
+    transform: rotate(-28deg);
+    border-radius: 2px;
+}
+.candle-stripe:nth-child(1) { top:  5px; }
+.candle-stripe:nth-child(2) { top: 18px; }
+.candle-stripe:nth-child(3) { top: 31px; }
+
+/* Highlight kiri */
+.candle-shine {
+    position: absolute;
+    left: 2px; top: 4px;
+    width: 3px; height: 36px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.5);
+}
+
+/* Tutup atas lilin (ellipse) */
+.candle-top-cap {
+    width: 16px; height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 38% 30%,
+        #FFFDF0 0%, #EEE8C0 55%, #D8D0A0 100%);
+    box-shadow:
+        0 1px 4px rgba(0,0,0,0.12),
+        inset 0 1px 2px rgba(255,255,255,0.6);
+    position: absolute;
+    top: 0;
+    z-index: 2;
+}
+
+/* Bayangan sisi kanan lilin */
+.candle-shadow-side {
+    position: absolute;
+    right: -6px; top: 5px;
+    width: 6px; height: 44px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg,
+        rgba(60,110,170,0.2), rgba(40,80,140,0.06));
+}
+
+/* ══════════════════════════════════════
+   KUE ILLUSTRATED
+══════════════════════════════════════ */
+.cake-illus {
+    position: relative;
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── LAYER FROSTING (lapisan atas kue) ── */
+.cake-frosting-layer {
+    position: relative;
+    width: 170px;
+    z-index: 5;
+}
+
+/* Permukaan atas — ellipse oval dengan gradasi radial */
+.frosting-top {
+    width: 170px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 38% 32%,
+        #fff8fa 0%,
+        #fde8ef 35%,
+        #f8cedd 65%,
+        #f0b8cc 85%,
+        #e8a4bc 100%);
+    box-shadow:
+        0 -3px 12px rgba(255,255,255,0.75),
+        inset 0 3px 10px rgba(255,255,255,0.4),
+        inset 0 -2px 6px rgba(220,120,150,0.2);
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cream drip */
+.cream-drip {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(180deg, #fff0f5, #fcd8e6 60%, #f8c8da);
+    box-shadow: inset -2px 0 5px rgba(220,120,150,0.18);
+    z-index: 7;
+}
+.drip-1 { left: 18px;  width: 13px; height: 22px; }
+.drip-2 { left: 50%;   transform: translateX(-50%); width: 14px; height: 18px; }
+.drip-3 { right: 18px; width: 12px; height: 24px; }
+
+/* Strawberry dekorasi */
+.cake-deco-berry {
+    position: absolute;
+    top: -14px;
+    font-size: 1.3rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    z-index: 8;
+}
+.left-berry  { left: 28px;  transform: rotate(-10deg); }
+.right-berry { right: 28px; transform: rotate(8deg); }
+
+/* Badan frosting (sisi tegak silinder) */
+.frosting-body {
+    width: 170px;
+    height: 76px;
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.35) 0%,
+        #fde0ea 10%,
+        #f8ceda 30%,
+        #f4b8c8 55%,
+        #eca8ba 75%,
+        #e090a8 100%
+    );
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 10px 0 18px rgba(255,255,255,0.28),
+        inset -14px 0 22px rgba(180,70,110,0.18),
+        0 6px 20px rgba(220,120,160,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+/* Highlight sisi kiri frosting */
+.frosting-shine {
+    position: absolute;
+    left: 8px; top: 10px;
+    width: 20px; height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+        rgba(255,255,255,0.32) 0%, transparent 70%);
+    transform: skewX(-6deg);
+    pointer-events: none;
+}
+
+.frosting-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    z-index: 2;
+}
+.cake-writing {
+    font-family: 'Caveat', cursive;
+    font-size: 1.0rem;
+    font-weight: 700;
+    color: #7A2A44;
+    text-shadow:
+        0 1px 3px rgba(255,255,255,0.6),
+        0 0 8px rgba(255,200,220,0.4);
+    line-height: 1.2;
+}
+
+/* Sisi kanan frosting (depth illusion) */
+.frosting-side-right {
+    position: absolute;
+    right: -16px; top: 0;
+    width: 16px; height: 76px;
+    border-radius: 0 8px 12px 0;
+    background: linear-gradient(90deg,
+        #d890a8 0%, #c47898 50%, #b06080 100%);
+    box-shadow: inset -4px 0 8px rgba(0,0,0,0.1);
+}
+
+/* Tepi bawah frosting */
+.frosting-bottom-edge {
+    width: 170px; height: 10px;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(180deg, #e090a8 0%, #c87090 100%);
+    margin-top: -4px;
+    z-index: 4;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(180,80,110,0.2);
+}
+
+/* ── LAYER SPONGE (bawah) ── */
+.cake-sponge-layer {
+    position: relative;
+    width: 170px;
+    margin-top: -1px;
+    z-index: 4;
+}
+
+/* Tepi atas sponge */
+.sponge-top-edge {
+    width: 170px; height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 38%,
+        #fff8f0 0%, #fde8d4 45%, #f8d8b8 80%, #f0c8a0 100%);
+    box-shadow:
+        0 -2px 8px rgba(255,255,255,0.65),
+        inset 0 2px 6px rgba(255,255,255,0.4);
+    position: relative; z-index: 5;
+}
+
+/* Badan sponge */
+.sponge-body {
+    width: 170px;
+    height: 42px;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.3) 0%,
+        #fde8d0 10%,
+        #f8d4b4 30%,
+        #f4c4a0 55%,
+        #ecb488 75%,
+        #e0a070 100%
+    );
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 10px 0 16px rgba(255,255,255,0.22),
+        inset -12px 0 20px rgba(160,80,30,0.16);
+}
+
+.sponge-shine {
+    position: absolute;
+    left: 8px; top: 8px;
+    width: 16px; height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+        rgba(255,255,255,0.28) 0%, transparent 70%);
+    transform: skewX(-4deg);
+}
+
+/* Sisi kanan sponge */
+.sponge-side-right {
+    position: absolute;
+    right: -15px; top: 0;
+    width: 15px; height: 42px;
+    border-radius: 0 6px 8px 0;
+    background: linear-gradient(90deg, #d8a870 0%, #c09050 50%, #a87838 100%);
+    box-shadow: inset -3px 0 6px rgba(0,0,0,0.1);
+}
+
+/* Tepi bawah sponge */
+.sponge-bottom-edge {
+    width: 170px; height: 10px;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(180deg, #e0a070 0%, #c88050 100%);
+    margin-top: -3px;
+    position: relative; z-index: 3;
+    box-shadow: 0 4px 8px rgba(140,70,20,0.18);
+}
+
+/* ── PIRING ── */
+.cake-plate-illus {
+    position: relative;
+    width: 200px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.plate-body {
+    width: 198px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 36% 32%,
+        #ffffff 0%,
+        #f4f8fc 30%,
+        #e4eff8 60%,
+        #ccdff0 85%,
+        #b8d0e8 100%);
+    box-shadow:
+        0 5px 16px rgba(100,150,210,0.22),
+        inset 0 3px 8px rgba(255,255,255,0.75),
+        inset 0 -3px 6px rgba(130,170,220,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dua highlight oval di piring */
+.plate-shine {
+    position: absolute;
+    left: 22px; top: 5px;
+    width: 55px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+}
+.plate-shine::after {
+    content: '';
+    position: absolute;
+    left: 70px; top: 1px;
+    width: 20px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+}
+
+/* Bayangan di bawah piring */
+.plate-shadow {
+    width: 155px; height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+        rgba(80,110,160,0.16) 0%, transparent 70%);
+    margin-top: 3px;
+}
+
+/* ══ TOAST ══ */
+.wish-reveal-toast {
+    display: none;
+    background: #FFFDF9;
+    border: 2px solid var(--rose-blush);
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    margin-top: 10px;
+    line-height: 1.5;
+    animation: fadeInDrop 0.4s ease;
+}
+.wish-reveal-toast.active { display: block; }

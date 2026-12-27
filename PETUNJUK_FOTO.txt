@@ -1,0 +1,25 @@
+====================================================================
+PANDUAN MENGGANTI FOTO - BIRTHDAY BLUE & MISTY ROSE BESTIE
+====================================================================
+
+Website ini memiliki 6 foto polaroid kenangan yang digantung di tali estetik (Bab 6).
+
+Lokasi folder penyimpanan foto:
+birthday-blue-rose-bestie/assets/photos/
+
+Nama file yang digunakan:
+1. polaroid1.jpg  -> Foto Momen 1 (Pertama Kali Kenal)
+2. polaroid2.jpg  -> Foto Momen 2 (Nongkrong & Deep Talk)
+3. polaroid3.jpg  -> Foto Momen 3 (Trip & Liburan Random)
+4. polaroid4.jpg  -> Foto Momen 4 (Tawa Lepas Tanpa Jaim)
+5. polaroid5.jpg  -> Foto Momen 5 (Foto Konyol Berdua)
+6. polaroid6.jpg  -> Foto Momen 6 (Momen Paling Bangga)
+
+Format yang didukung: .jpg, .jpeg, .png, .webp
+
+CATATAN:
+Jika folder ini masih kosong atau foto belum dimasukkan, website akan 
+secara otomatis menampilkan foto contoh estetik berkualitas tinggi (Auto-Fallback).
+Begitu Anda memasukkan foto dengan nama file di atas, website akan langsung
+otomatis menampilkan foto asli Anda!
+====================================================================
