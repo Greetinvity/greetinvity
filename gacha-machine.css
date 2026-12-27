@@ -7,21 +7,25 @@
     background: linear-gradient(145deg, #FDF0F5, #EFF6FC);
     border: 2px dashed var(--rose-blush);
     border-radius: 24px;
-    padding: 20px 16px 16px;
+    padding: 14px 12px 14px;
     width: 100%;
     text-align: center;
     position: relative;
     overflow: visible;
+    /* pastikan menyusut di layar kecil */
+    box-sizing: border-box;
 }
 
 /* ── Mesin Gacha ── */
 .gacha-machine {
     position: relative;
-    width: 130px;
-    margin: 0 auto 10px;
+    width: 120px;
+    margin: 0 auto 8px;
     animation: gachaBob 2.4s ease-in-out infinite alternate;
-    filter: drop-shadow(0 10px 18px rgba(229,141,158,0.3));
+    filter: drop-shadow(0 8px 14px rgba(229,141,158,0.3));
     cursor: default;
+    /* skala responsif di HP kecil */
+    transform-origin: top center;
 }
 
 @keyframes gachaBob {
@@ -304,12 +308,16 @@
     background: linear-gradient(135deg, #fff8fa, #f0f8ff);
     border: 2px solid var(--pastel-blue);
     border-radius: 18px;
-    padding: 14px 16px;
-    margin-top: 14px;
+    padding: 12px 14px;
+    margin-top: 12px;
     text-align: left;
     box-shadow:
         0 6px 20px rgba(158,197,222,0.2),
         0 2px 8px rgba(229,141,158,0.1);
+    /* pastikan tidak overflow keluar card */
+    width: 100%;
+    box-sizing: border-box;
+    word-break: break-word;
 }
 
 .popped-wish-card.active {
@@ -317,8 +325,63 @@
     animation: wishCardPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
 }
 
+/* teks di dalam wish card tidak terpotong */
+#popped-wish-tag {
+    display: block;
+    font-size: 0.72rem !important;
+    font-weight: 800;
+    color: var(--rose-punch);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+#popped-wish-title {
+    display: block;
+    font-size: 1.0rem !important;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 4px 0 6px;
+    line-height: 1.3;
+}
+
+#popped-wish-desc {
+    display: block;
+    font-size: 0.86rem !important;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
 @keyframes wishCardPop {
     0%   { opacity: 0; transform: scale(0.7) translateY(10px); }
     60%  { transform: scale(1.05) translateY(-3px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Slide 6: card boleh scroll, wish card tidak terpotong ── */
+#slide-6 .cute-card {
+    overflow-x: visible;
+    overflow-y: auto;
+    /* pastikan padding cukup untuk wish card */
+    padding-bottom: 16px;
+}
+
+#slide-6 .wish-machine-container {
+    /* jangan pakai overflow hidden agar card tidak terpotong */
+    overflow: visible;
+}
+
+/* Tombol pull responsif di HP kecil */
+@media (max-width: 380px) {
+    .btn-pull-capsule {
+        font-size: 0.84rem;
+        padding: 11px 18px;
+    }
+    .gacha-globe {
+        width: 90px;
+        height: 90px;
+    }
+    .gacha-body {
+        width: 85px;
+    }
 }
